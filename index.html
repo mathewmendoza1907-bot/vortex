@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTOX</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #ffffff;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeDown 1s ease;
+    }
+
+    header img {
+      width: 120px;
+      margin-bottom: 15px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    header p {
+      opacity: 0.7;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .card {
+      background: #161616;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      animation: fadeUp 1s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .card h2 {
+      margin: 15px 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .card button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 30px;
+      background: #ffffff;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.jpeg" alt="Logo Vortox">
+  <h1>VORTOX</h1>
+  <p>Streetwear moderno</p>
+</header>
+
+<section class="productos">
+
+  <div class="card">
+    <img src="camisa.png" alt="Camisa Vortox">
+    <h2>Camisa clásica</h2>
+    <button onclick="comprar('Camisa clásica')">Comprar</button>
+  </div>
+
+  <div class="card">
+    <img src="vortex-ddd.png" alt="Vortox DDD">
+    <h2>Edición especial</h2>
+    <button onclick="comprar('Edición especial')">Comprar</button>
+  </div>
+
+  <div class="card">
+    <img src="vortex-xd.png" alt="Vortox XD">
+    <h2>Nueva colección</h2>
+    <button onclick="comprar('Nueva colección')">Comprar</button>
+  </div>
+
+  <div class="card">
+    <img src="novedad.jpg" alt="Novedad Vortox">
+    <h2>Novedad</h2>
+    <button onclick="comprar('Novedad')">Comprar</button>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 VORTOX
+</footer>
+
+<!-- 🔥 SCRIPT DEL BOTÓN COMPRAR -->
+<script>
+  function comprar(producto) {
+    const telefono = "593XXXXXXXXX"; // 👈 pon tu número aquí
+    const mensaje = `Hola, quiero comprar el producto: ${producto}`;
+    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
